@@ -1,0 +1,31 @@
+---
+alwaysApply: true
+description: Schemas layer rules for modules
+globs:
+  - "**/modules/**/schemas/**/*.ts"
+---
+
+# Schemas (`modules/<module>/schemas`)
+
+- Contains Zod validation schemas.
+- **Note:** The module itself represents the domain. Schemas are organized by entities within that domain.
+- Structure:
+  - **ORGANIZED BY ENTITY FOLDERS** - Schemas grouped by entity
+  - **ONE FILE PER ROUTE** - Each route gets its own schema file
+  - `<entity>/<route-name>.schema.ts` - Request/response schemas for a single route
+  - `<entity>/index.ts` - Exports all schemas for that entity
+  - `index.ts` - Exports all entity schemas
+- Examples:
+  - `user/create-user.schema.ts` - Schemas for POST /users (body, response)
+  - `user/get-user-by-id.schema.ts` - Schemas for GET /users/:id (params, response)
+  - `work-entry/create-work-entry.schema.ts` - Schemas for POST /work-entries
+- Each schema file should export:
+  - Request schemas (params, query, body)
+  - Response schemas
+- Allowed:
+  - Zod
+  - Domain types (for schema composition)
+- NOT allowed:
+  - Fastify
+  - Business logic
+  - Database queries

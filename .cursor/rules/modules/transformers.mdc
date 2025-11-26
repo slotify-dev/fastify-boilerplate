@@ -1,0 +1,31 @@
+---
+alwaysApply: true
+description: Transformers layer rules for modules
+globs:
+  - "**/modules/**/transformers/**/*.ts"
+---
+
+# Transformers (`modules/<module>/transformers`)
+
+- Contains transformation logic between database models and domain entities.
+- Structure:
+  - **ONE FILE PER ENTITY** - Each entity gets its own transformer file
+  - `<entity-name>.transformer.ts` - Transformation functions for a single entity
+  - `index.ts` - Exports all transformers
+- Examples:
+  - `user.transformer.ts` - toUser(), toUsers()
+  - `work-entry.transformer.ts` - toWorkEntry(), toWorkEntries()
+  - `review.transformer.ts` - toReview(), toReviews()
+- Each transformer file should export:
+  - `to<Entity>()` - Converts a single model to domain entity
+  - `to<Entities>()` - Converts an array of models to domain entities
+  - Response transformation functions (used in controllers for API responses)
+- Allowed to import:
+  - Domain types and entities
+  - Models
+- NOT allowed:
+  - Fastify
+  - Business logic
+  - HTTP concepts
+  - Repository, services, controllers, or routes
+- **MUST be used in controllers** for transforming domain entities to response DTOs

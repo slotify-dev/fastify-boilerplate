@@ -1,0 +1,21 @@
+---
+alwaysApply: true
+description: App layer rules (Fastify-specific server layer)
+globs:
+  - "**/app/**/*.ts"
+---
+
+# App Layer Rules (`app/*`)
+
+- Everything here is tightly coupled to Fastify.
+- Allowed:
+  - Fastify plugins
+  - Hooks
+  - Middleware
+  - Global routes (health, metrics)
+  - JSON Schemas reused across modules
+- NOT allowed:
+  - Module-specific business logic
+  - Database access
+  - External API calls
+- Plugins should wrap global concerns (auth, CORS, helmet, rate limits).

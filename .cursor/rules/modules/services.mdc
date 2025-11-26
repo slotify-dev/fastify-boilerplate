@@ -1,0 +1,30 @@
+---
+alwaysApply: true
+description: Services layer rules for modules
+globs:
+  - "**/modules/**/services/**/*.ts"
+---
+
+# Services (`modules/<module>/services`)
+
+- Contains business logic and use cases.
+- **Note:** The module itself represents the domain. Services are organized by entities within that domain.
+- Structure:
+  - **ONE FILE PER ENTITY** - Each entity gets its own service file
+  - `<entity-name>.service.ts` - Business logic methods for a single entity
+  - `index.ts` - Exports all services
+- Examples:
+  - `user.service.ts` - User business logic (createUser, getUserById, etc.)
+  - `work-entry.service.ts` - Work entry business logic
+  - `review.service.ts` - Review business logic
+- Allowed to import:
+  - Domain (entities, types, errors)
+  - Repository (can import multiple repos if needed)
+  - Transformers (for converting models to domain entities)
+  - Core utilities (logger, config)
+- NOT allowed:
+  - Fastify
+  - Controllers
+  - Routes
+  - HTTP request/response objects
+  - Direct DB queries (use repository instead)

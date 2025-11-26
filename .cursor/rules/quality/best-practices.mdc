@@ -1,0 +1,19 @@
+---
+alwaysApply: true
+description: General best practices for the codebase
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+---
+
+# General Best Practices
+
+- Prefer Zod for validation in schemas and config layers.
+- Prefer Drizzle ORM for database access.
+- Log everything using Pino.
+- Business logic belongs in services, not controllers or routes.
+- Controllers should be thin — delegate to services.
+- Routes should only register endpoints and call controllers.
+- Do not overload `libs/` with module-specific logic.
+- Avoid "god" modules; keep modules focused and cohesive.
+- **IMPORTANT: All import statements MUST NOT include `.js` extensions** - This is a TypeScript project, imports should reference `.ts` files directly or use no extension (e.g., `from "./file"` not `from "./file.js"`).

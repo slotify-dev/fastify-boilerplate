@@ -1,0 +1,26 @@
+---
+alwaysApply: true
+description: Domain layer rules for modules
+globs:
+  - "**/modules/**/domain/**/*.ts"
+---
+
+# Domain (`modules/<module>/domain`)
+
+- Pure, side-effect-free code.
+- Contains:
+  - `<module>.entity.ts` - Domain entities
+  - `<module>.types.ts` - Basic TypeScript types (User, UserRole, etc.)
+  - `<module>.errors.ts` - Domain-specific errors
+- Allowed:
+  - Pure TypeScript types and interfaces
+  - Domain entities and value objects
+  - Domain error classes
+- NOT allowed:
+  - Fastify
+  - Database
+  - Redis
+  - Config
+  - JWT
+  - HTTP concepts
+  - Any imports from repository, services, controllers, or routes

@@ -1,0 +1,17 @@
+---
+alwaysApply: true
+description: Tests rules
+globs:
+  - "**/tests/**/*.ts"
+  - "**/tests/**/*.test.ts"
+  - "**/tests/**/*.spec.ts"
+---
+
+# Tests Rules (`tests/*`)
+
+- Mirror the structure of `src/*`.
+- Use:
+  - Vitest for unit tests
+  - Testcontainers for integration tests
+  - Supertest or fastify.inject() for API tests
+- Each module may optionally include its own `/tests` directory.

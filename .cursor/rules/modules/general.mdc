@@ -1,0 +1,13 @@
+---
+alwaysApply: true
+description: General module rules
+globs:
+  - "**/modules/**/*.ts"
+---
+
+# Modules Layer General Rules (`modules/*`)
+
+- Each module is fully self-contained.
+- Modules MUST NOT import each other directly; always use abstractions.
+- A module exports itself as a Fastify plugin via `index.ts`.
+- **Important:** Each module represents a domain. Within a domain, we have entities (e.g., User, WorkEntry, Review). Routes, controllers, and schemas are organized by entity, not by sub-domain.

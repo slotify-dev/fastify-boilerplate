@@ -1,0 +1,33 @@
+---
+alwaysApply: true
+description: Routes layer rules for modules
+globs:
+  - "**/modules/**/routes/**/*.ts"
+---
+
+# Routes (`modules/<module>/routes`)
+
+- Contains Fastify route definitions.
+- **Note:** The module itself represents the domain. Routes are organized by entities within that domain.
+- Structure:
+  - **ONE FILE PER ENTITY** - Each entity gets its own routes file
+  - `<entity>.routes.ts` - Fastify route registration for a single entity
+  - `<module>.routes.ts` - Main routes file that registers all entity routes
+  - `index.ts` - Exports main routes
+- Examples:
+  - `user.routes.ts` - User entity routes (POST /users, GET /users/:id, etc.)
+  - `work-entry.routes.ts` - Work entry entity routes
+  - `review.routes.ts` - Review entity routes
+- Each entity routes file:
+  - Registers all routes for that entity
+  - Uses controllers and schemas from the same entity
+  - Defines route schemas for validation
+- Allowed:
+  - Fastify
+  - Controllers
+  - Schemas for request/response validation
+- NOT allowed:
+  - Domain logic
+  - Direct service calls (use controllers)
+  - Direct DB access
+  - Business rules

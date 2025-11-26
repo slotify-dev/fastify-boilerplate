@@ -1,0 +1,108 @@
+---
+alwaysApply: true
+description: Fastify Production Architecture
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+---
+
+# 1. Project Philosophy
+
+- Keep the architecture modular, layered, and framework-agnostic where possible.
+- Business logic lives inside `modules/*` and should be isolated and pure.
+- Fastify-specific code must stay inside `app/*` or `modules/*/routes`.
+- No circular dependencies between layers or modules.
+- Domain layer MUST NOT import from repository, services, controllers, or routes.
+- **Important:** Each module represents a domain. Within a domain, we have entities (e.g., User, WorkEntry, Review). Routes, controllers, and schemas are organized by entity, not by sub-domain.
+
+# 2. Directory Structure
+
+```bash
+src/
+├── server.ts                    # Minimal bootstrap, register plugins & modules
+├── app/                         # Fastify-specific server layer
+│   ├── plugins/                 # Fastify plugins (auth, redis, swagger, helmet, etc.)
+│   ├── hooks/                   # Fastify lifecycle hooks
+│   ├── middlewares/             # Any middleware-like adapters
+│   ├── schemas/                 # Global JSON schemas
+│   ├── routes/                  # Global routes (health, metrics)
+│   └── errors/                  # Global error handlers & custom error classes
+├── core/                        # Framework-agnostic platform layer
+│   ├── config/                  # App config loading (Zod validated)
+│   ├── env/                     # Environment schema + validation
+│   ├── logger/                  # Pino logger setup
+│   ├── utils/                   # Reusable utilities
+│   └── security/                # Crypto, hashing, token helpers
+├── modules/                     # Feature modules
+│   └── <module-name>/
+│       ├── domain/              # Pure business logic (entities, types, errors)
+│       ├── models/              # Drizzle ORM models/schemas (one file per entity)
+│       │   ├── <entity>.model.ts
+│       │   └── index.ts
+│       ├── transformers/        # Model to domain entity transformations (one file per entity)
+│       │   ├── <entity>.transformer.ts
+│       │   └── index.ts
+│       ├── repository/          # DB operations (one file per entity)
+│       │   ├── <entity>.repo.ts
+│       │   └── index.ts
+│       ├── services/            # Business logic (one file per entity)
+│       │   ├── <entity>.service.ts
+│       │   └── index.ts
+│       ├── controllers/         # Handlers organized by entity (one file per route)
+│       │   ├── <entity>/
+│       │   │   ├── <route-name>.controller.ts
+│       │   │   └── index.ts
+│       │   └── index.ts
+│       ├── schemas/             # Zod schemas organized by entity (one file per route)
+│       │   ├── <entity>/
+│       │   │   ├── <route-name>.schema.ts
+│       │   │   └── index.ts
+│       │   └── index.ts
+│       ├── routes/              # Fastify route definitions (one file per entity)
+│       │   ├── <entity>.routes.ts
+│       │   ├── <module>.routes.ts
+│       │   └── index.ts
+│       └── index.ts             # Module entry + register routes
+├── libs/                        # Shared wrappers for third-party services (S3, mail, etc.)
+└── tests/                       # Test root (unit/integration/e2e)
+```
+
+# 3. Server Entry Rules (`server.ts`)
+
+- Do not put business logic here.
+- Only create `fastify()` instance, register global plugins, load modules, and listen.
+- No environment logic beyond reading config from `core/env`.
+
+# 4. App Layer Rules (`app/*`)
+
+See [fastify/app.mdc](fastify/app.mdc) for detailed rules.
+
+# 5. Core Layer Rules (`core/*`)
+
+See [fastify/core.mdc](fastify/core.mdc) for detailed rules.
+
+# 6. Modules Layer Rules (`modules/*`)
+
+Module-specific rules are organized in separate files for better maintainability. See the detailed rules for each layer:
+
+- **General Module Rules**: See [modules/general.mdc](modules/general.mdc)
+- **Domain Layer**: See [modules/domain.mdc](modules/domain.mdc)
+- **Models Layer**: See [modules/models.mdc](modules/models.mdc)
+- **Repository Layer**: See [modules/repository.mdc](modules/repository.mdc)
+- **Services Layer**: See [modules/services.mdc](modules/services.mdc)
+- **Controllers Layer**: See [modules/controllers.mdc](modules/controllers.mdc)
+- **Routes Layer**: See [modules/routes.mdc](modules/routes.mdc)
+- **Schemas Layer**: See [modules/schemas.mdc](modules/schemas.mdc)
+- **Transformers Layer**: See [modules/transformers.mdc](modules/transformers.mdc)
+
+# 7. Libs Layer Rules (`libs/*`)
+
+See [fastify/libs.mdc](fastify/libs.mdc) for detailed rules.
+
+# 8. Tests Rules (`tests/*`)
+
+See [fastify/tests.mdc](fastify/tests.mdc) for detailed rules.
+
+# 9. General Best Practices
+
+See [quality/best-practices.mdc](quality/best-practices.mdc) for detailed best practices.

@@ -1,0 +1,78 @@
+---
+alwaysApply: true
+description: Post-change validation and quality checks
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+---
+
+# Post-Change Validation Rules
+
+## When Changes Are Complete
+
+After making any code changes, you MUST:
+
+1. **Run Type Checking**
+   - Execute `bun run tsc --noEmit` to verify TypeScript compilation
+   - Ensure no type errors exist before considering changes complete
+   - Fix any type errors that are found
+
+2. **Run Linting**
+   - Execute `bun run lint` to check for code quality issues
+   - Fix any auto-fixable linting errors using `bun run lint:fix`
+   - Address any remaining linting errors manually
+
+3. **Check Code Formatting**
+   - Verify code is properly formatted using `bun run format` or `prettier --check`
+   - Auto-format if needed using `bun run format`
+   - Ensure all files follow the project's formatting standards
+
+4. **Run Quality Checks**
+   - Execute `bun run quality` which runs all checks (tsc, lint, prettier)
+   - All quality checks must pass before marking changes complete
+   - Do not consider the task finished until quality checks pass
+
+5. **Verify No Breaking Changes**
+   - Ensure the code compiles without errors
+   - Ensure all imports are resolved correctly
+   - **IMPORTANT: All import statements MUST NOT include `.js` or `.ts` extensions**
+   - Verify no unused variables or imports remain
+   - Check that no console.log statements are left in production code (unless intentional)
+   - Remove any commented-out code blocks
+
+## Validation Checklist
+
+Before considering changes complete, verify:
+
+- [ ] TypeScript compiles without errors (`tsc --noEmit`)
+- [ ] ESLint passes with no errors (`bun run lint`)
+- [ ] Code is properly formatted (`prettier --check`)
+- [ ] All imports are valid and resolved
+- [ ] **All imports do NOT have `.js` extensions** - Use `.ts` or no extension for TypeScript imports
+- [ ] No console.log statements left in production code (unless intentional)
+- [ ] No commented-out code blocks remain
+- [ ] Code follows project conventions and patterns
+
+## Auto-Fix Priority
+
+If issues are found:
+
+1. Auto-fix linting issues first (`bun run lint:fix`)
+2. Auto-format code (`bun run format`)
+3. Re-run quality checks to verify fixes
+4. Only report issues that cannot be auto-fixed
+
+## Error Handling
+
+- If quality checks fail, you MUST fix the issues before marking changes complete
+- If auto-fixable issues exist, fix them automatically without asking
+- If manual intervention is needed, clearly report what needs to be fixed
+- Never leave code in a broken state - always ensure it compiles and passes quality checks
+
+## Important Notes
+
+- These checks are MANDATORY after every code change
+- Do not skip these steps even if the user doesn't explicitly ask for them
+- Always run the full quality check suite before completing any task
+- **CRITICAL: Never use `.js` extensions in import statements** - This is a TypeScript project, imports should reference `.ts` files directly or use no extension
+- If you cannot fix an issue automatically, clearly explain what needs manual intervention

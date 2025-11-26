@@ -1,0 +1,35 @@
+---
+alwaysApply: true
+description: Module creation automation
+---
+
+# Module Creation Command
+
+When the user asks to create a module (e.g., "create user module", "create a product module", "generate a module called orders"), you MUST:
+
+1. **Execute the module creation script** located at `.cursor/commands/create-module.sh`
+2. **Pass the module name as an argument** to the script
+3. **Extract the module name** from the user's request (e.g., "user", "product", "orders")
+4. **Run the command**: `bash .cursor/commands/create-module.sh <module-name>`
+
+## Examples
+
+- User says: "create user module" → Run: `bash .cursor/commands/create-module.sh user`
+- User says: "create a product module" → Run: `bash .cursor/commands/create-module.sh product`
+- User says: "generate orders module" → Run: `bash .cursor/commands/create-module.sh orders`
+- User says: "create module for orderItem" → Run: `bash .cursor/commands/create-module.sh orderItem` (script will convert to kebab-case)
+
+## After Module Creation
+
+After successfully creating a module, remind the user about next steps:
+1. Update the schemas in `schemas/<module>.schema.ts`
+2. Update the model in `models/<module>.model.ts`
+3. Register the module in `src/server.ts`
+4. Run database migrations: `bun run db:generate`
+
+## Important Notes
+
+- The script automatically converts module names to kebab-case
+- The script follows the project architecture strictly
+- All generated files use proper ESM imports with `.js` extensions
+- The module structure follows the layered architecture (domain, models, repository, services, controllers, routes, schemas)

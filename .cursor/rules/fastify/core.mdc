@@ -1,0 +1,18 @@
+---
+alwaysApply: true
+description: Core layer rules (framework-agnostic platform layer)
+globs:
+  - "**/core/**/*.ts"
+---
+
+# Core Layer Rules (`core/*`)
+
+- Absolutely NO Fastify imports here.
+- Absolutely NO module/business-domain code.
+- Only reusable platform-level code:
+  - Logging
+  - Env parsing
+  - Config schema
+  - Security helpers
+  - Utilities
+- This layer should be reusable in any Node.js project.

@@ -1,0 +1,29 @@
+---
+alwaysApply: true
+description: Repository layer rules for modules
+globs:
+  - "**/modules/**/repository/**/*.ts"
+---
+
+# Repository (`modules/<module>/repository`)
+
+- Contains database operations using Drizzle ORM.
+- Structure:
+  - **ONE FILE PER ENTITY** - Each entity gets its own repository file
+  - `<entity-name>.repo.ts` - All DB queries and data access operations for a single entity
+  - `index.ts` - Exports all repositories
+- Examples:
+  - `user.repo.ts` - User database operations (createUser, findUserById, etc.)
+  - `work-entry.repo.ts` - Work entry database operations
+  - `review.repo.ts` - Review database operations
+- Allowed to import:
+  - Domain types and entities
+  - Models
+  - Drizzle ORM
+  - Core utilities (logger, config)
+  - Database drivers
+- NOT allowed:
+  - Fastify
+  - Business logic
+  - HTTP concepts
+  - Services or controllers

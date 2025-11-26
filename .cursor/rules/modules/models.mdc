@@ -1,0 +1,28 @@
+---
+alwaysApply: true
+description: Models layer rules for modules
+globs:
+  - "**/modules/**/models/**/*.ts"
+---
+
+# Models (`modules/<module>/models`)
+
+- Contains Drizzle ORM models and database schemas.
+- Structure:
+  - **ONE FILE PER ENTITY/MODEL** - Each database table/entity gets its own file
+  - `<entity-name>.model.ts` - Drizzle table definitions and schemas for a single entity
+  - `index.ts` - Exports all models
+- Examples:
+  - `user.model.ts` - Users table definition
+  - `work-entry.model.ts` - Work entries table definition
+  - `review.model.ts` - Reviews table definition
+- Allowed to import:
+  - Drizzle ORM
+  - Domain types (for type references)
+  - Other models in the same module (for foreign key references)
+- NOT allowed:
+  - Fastify
+  - Business logic
+  - HTTP concepts
+  - Repository implementations
+  - Services or controllers

@@ -1,0 +1,37 @@
+---
+alwaysApply: true
+description: Controllers layer rules for modules
+globs:
+  - "**/modules/**/controllers/**/*.ts"
+---
+
+# Controllers (`modules/<module>/controllers`)
+
+- Contains request handlers that call services.
+- **Note:** The module itself represents the domain. Controllers are organized by entities within that domain.
+- Structure:
+  - **ORGANIZED BY ENTITY FOLDERS** - Controllers grouped by entity
+  - **ONE FILE PER ROUTE** - Each route handler gets its own file following SRP
+  - **USE `export default`** - Each controller file exports a single default function
+  - `<entity>/<route-name>.controller.ts` - Single route handler
+  - `<entity>/index.ts` - Exports all controllers for that entity
+  - `index.ts` - Exports all entity controllers
+- Examples:
+  - `user/create-user.controller.ts` - Handles POST /users
+  - `user/get-user-by-id.controller.ts` - Handles GET /users/:id
+  - `work-entry/create-work-entry.controller.ts` - Handles POST /work-entries
+  - `work-entry/list-work-entries.controller.ts` - Handles GET /work-entries
+- Each controller file:
+  - Exports a single default async function
+  - Uses transformers to convert domain entities to response DTOs
+  - Handles request/response transformation (dates, serialization, etc.)
+- Allowed to import:
+  - Services
+  - Domain types
+  - Schemas for validation
+  - Transformers (for response transformation)
+- NOT allowed:
+  - Fastify route definitions
+  - Direct repository access
+  - Business logic (delegate to services)
+  - HTTP request/response objects (use Fastify types)

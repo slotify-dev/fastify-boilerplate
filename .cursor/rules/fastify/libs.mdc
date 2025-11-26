@@ -1,0 +1,16 @@
+---
+alwaysApply: true
+description: Libs layer rules (shared wrappers for third-party services)
+globs:
+  - "**/libs/**/*.ts"
+---
+
+# Libs Layer Rules (`libs/*`)
+
+- Generic wrappers for tools like:
+  - S3
+  - Email provider
+  - Redis queues
+  - Cache client
+- Must be framework-neutral.
+- Must NOT import from modules.
