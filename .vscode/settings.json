@@ -1,0 +1,45 @@
+{
+  // Use the TypeScript version that your project uses
+  "typescript.tsdk": "./node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  // Use Prettier as default formatter
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // Ensure Prettier uses project config
+  "prettier.requireConfig": true,
+  "prettier.useEditorConfig": false,
+
+  // TypeScript-specific formatter settings
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // ESLint validation
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+
+  // Run ESLint fixes first, then format with Prettier on save
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+
+  // Example: exclude some noisy or irrelevant files/folders
+  "files.exclude": {
+    "node_modules": true,
+    "dist": true,
+    "build": true,
+    ".cursor": true,
+    ".vscode": true
+  },
+
+  // (Optional) For consistent end-of-line style across OSes
+  "files.eol": "\n"
+}
